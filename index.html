@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métropole</title>
+<meta name="claude:search" content="Métropole est un city builder en vue isométrique dans le navigateur, à la manière de SimCity. On trace des routes, on délimite des zones résidentielles, commerciales et industrielles, on fournit électricité, eau et services publics, et on gère impôts et budget pour faire grandir sa ville d'un hameau à une mégapole. Graphismes pixel-iso dessinés en code, cycle jour/nuit, catastrophes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="Vue de la ville"></canvas>
+
+  <header id="top">
+    <div class="brand">
+      <b id="cityName">Ville</b>
+      <span id="cityRank">Hameau</span>
+    </div>
+    <div class="stat"><small>Date</small><b id="date">—</b></div>
+    <div class="stat money"><small>Trésorerie</small><b id="funds">—</b><em id="delta"></em></div>
+    <div class="stat"><small>Habitants</small><b id="pop">0</b></div>
+    <div class="stat"><small>Opinion</small><b id="approval">—</b></div>
+    <div id="rci" title="Demande résidentielle, commerciale et industrielle">
+      <div class="bar r"><i></i><span>R</span></div>
+      <div class="bar c"><i></i><span>C</span></div>
+      <div class="bar i"><i></i><span>I</span></div>
+    </div>
+    <div class="speeds" role="group" aria-label="Vitesse">
+      <button data-speed="0" title="Pause (Espace)">❚❚</button>
+      <button data-speed="1" title="Vitesse normale (1)">▶</button>
+      <button data-speed="2" title="Rapide (2)">▶▶</button>
+      <button data-speed="3" title="Très rapide (3)">▶▶▶</button>
+    </div>
+    <nav class="menu-btns">
+      <button id="btnOverlay" title="Cartes de données (M)">Cartes</button>
+      <button id="btnBudget" title="Budget (F)">Budget</button>
+      <button id="btnStats" title="Statistiques (G)">Stats</button>
+      <button id="btnHelp" title="Aide (H)">Aide</button>
+      <button id="btnMenu" title="Menu : sauvegarde, options">Menu</button>
+    </nav>
+  </header>
+
+  <aside id="toolbar" aria-label="Outils"></aside>
+  <div id="flyout" hidden></div>
+  <div id="overlayMenu" hidden></div>
+  <div id="toolchip" hidden></div>
+  <section id="inspector" hidden></section>
+  <div id="notifs" aria-live="polite"></div>
+  <div id="tutorial" hidden></div>
+  <div id="mmwrap"><canvas id="minimap" aria-label="Minicarte"></canvas></div>
+  <div id="ticker"><span class="tag">Conseil</span><span id="tickerText">Bienvenue, Monsieur le Maire.</span></div>
+  <div id="legend" hidden></div>
+  <div id="cursorTip" hidden></div>
+  <div id="banner" hidden></div>
+
+  <div id="modal" hidden>
+    <div class="box" role="dialog" aria-modal="true">
+      <header><h2 id="modalTitle"></h2><button class="x" id="modalClose" aria-label="Fermer">×</button></header>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="title">
+    <div class="card">
+      <h1>MÉTROPOLE</h1>
+      <p class="sub">Tracez les rues, zonez les quartiers, gérez le budget&nbsp;: faites grandir un hameau jusqu’à la mégapole.</p>
+      <form id="newGame">
+        <label>Nom de la ville<input id="ngName" maxlength="28" value="Valmont-sur-Rhône" autocomplete="off"></label>
+        <div class="row">
+          <label>Terrain<select id="ngType"></select></label>
+          <label>Taille<select id="ngSize">
+            <option value="64">Petite (64×64)</option>
+            <option value="96" selected>Moyenne (96×96)</option>
+            <option value="128">Grande (128×128)</option>
+          </select></label>
+        </div>
+        <div class="row">
+          <label>Difficulté<select id="ngDiff">
+            <option value="facile">Facile (60 k€)</option>
+            <option value="normal" selected>Normale (30 k€)</option>
+            <option value="difficile">Difficile (14 k€)</option>
+          </select></label>
+          <label>Graine<span class="seed"><input id="ngSeed" inputmode="numeric" autocomplete="off"><button type="button" id="ngDice" title="Autre carte">Autre carte</button></span></label>
+        </div>
+        <button class="primary" type="submit">Fonder la ville</button>
+      </form>
+      <div class="loads" id="titleLoads"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/save.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
